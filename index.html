@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tracy Nguyen — Strategy &amp; Operations</title>
+<meta name="description" content="Tracy Nguyen — Strategy &amp; Operations professional, USC Marshall STEM MBA. Case studies in entertainment and media strategy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#14171C;
+    --bg-panel:#1B1F26;
+    --bg-panel-2:#20242C;
+    --ink:#F2EFEA;
+    --muted:#9A968C;
+    --muted-2:#6E6B63;
+    --gold:#E8B34C;
+    --rev-blue:#5B8DBE;
+    --rev-pink:#D98A9E;
+    --rev-gold:#C99A3E;
+    --rule:#33373F;
+    --maxw:920px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Source Serif 4', Georgia, serif;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  ::selection{ background:var(--gold); color:#14171C; }
+
+  a{ color:inherit; }
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+
+  .muted{ color:var(--muted); }
+
+  h1, h2, h3, .display{
+    font-family:'Bebas Neue', 'Arial Narrow', sans-serif;
+    font-weight:400;
+    letter-spacing:0.01em;
+    line-height:0.95;
+    text-transform:uppercase;
+    margin:0;
+  }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(20,23,28,0.88);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--rule);
+  }
+  .nav-inner{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:16px 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .nav-mark{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:22px;
+    letter-spacing:0.06em;
+  }
+  .nav-mark span{ color:var(--gold); }
+  .nav-links{
+    display:flex;
+    gap:28px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
+  .nav-links a{
+    text-decoration:none;
+    color:var(--muted);
+    transition:color .15s ease;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible{ color:var(--gold); }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:96px 0 72px;
+    border-bottom:1px solid var(--rule);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(ellipse 620px 300px at 12% -10%, rgba(232,179,76,0.10), transparent 60%);
+    pointer-events:none;
+  }
+  .hero-title{
+    font-size:clamp(56px, 11vw, 108px);
+    margin:14px 0 0;
+    opacity:0;
+    animation: marqueeOn 1.1s ease-out 0.15s forwards;
+  }
+  @keyframes marqueeOn{
+    0%{ opacity:0; letter-spacing:0.3em; filter:blur(2px); }
+    60%{ opacity:1; }
+    100%{ opacity:1; letter-spacing:0.01em; filter:blur(0); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hero-title{ animation:none; opacity:1; }
+  }
+  .hero-tagline{
+    max-width:540px;
+    margin-top:22px;
+    font-size:19px;
+    color:var(--muted);
+  }
+  .hero-tagline em{
+    font-style:normal;
+    color:var(--ink);
+    border-bottom:1px solid var(--gold);
+  }
+  .hero-ctas{
+    margin-top:36px;
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    text-decoration:none;
+    padding:13px 20px;
+    border-radius:2px;
+    display:inline-block;
+    transition:transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn-primary{
+    background:var(--gold);
+    color:#14171C;
+    font-weight:500;
+  }
+  .btn-primary:hover, .btn-primary:focus-visible{ transform:translateY(-1px); }
+  .btn-ghost{
+    border:1px solid var(--rule);
+    color:var(--ink);
+  }
+  .btn-ghost:hover, .btn-ghost:focus-visible{ border-color:var(--gold); color:var(--gold); }
+
+  .facts-strip{
+    margin-top:56px;
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    border-top:1px solid var(--rule);
+  }
+  .fact{
+    padding:20px 0 0;
+    border-right:1px solid var(--rule);
+    padding-right:20px;
+  }
+  .fact:last-child{ border-right:none; }
+  .fact-num{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:34px;
+    color:var(--gold);
+  }
+  .fact-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-top:4px;
+  }
+
+  /* ---------- SECTION HEADS ---------- */
+  section{ padding:76px 0; border-bottom:1px solid var(--rule); }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:40px;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .section-title{ font-size:clamp(32px,5vw,44px); }
+  .section-note{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--muted-2);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about p{ max-width:640px; font-size:18px; color:#DAD6CC; }
+  .about p + p{ margin-top:18px; }
+
+  /* ---------- EXPERIENCE ---------- */
+  .xp-row{
+    display:grid;
+    grid-template-columns:170px 1fr auto;
+    gap:20px;
+    padding:22px 0;
+    border-top:1px solid var(--rule);
+    align-items:start;
+  }
+  .xp-row:last-child{ border-bottom:1px solid var(--rule); }
+  .xp-date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--muted-2);
+    letter-spacing:0.04em;
+    padding-top:4px;
+  }
+  .xp-role{ font-size:16px; }
+  .xp-role .co{ color:var(--gold); }
+  .xp-desc{
+    margin-top:6px;
+    font-size:15.5px;
+    color:var(--muted);
+    max-width:520px;
+  }
+  .xp-metric{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:26px;
+    color:var(--ink);
+    white-space:nowrap;
+    text-align:right;
+    padding-top:2px;
+  }
+  .xp-metric span{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    color:var(--muted-2);
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    margin-top:2px;
+  }
+  @media (max-width: 640px){
+    .xp-row{ grid-template-columns:1fr; gap:6px; }
+    .xp-metric{ text-align:left; }
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .proj-grid{
+    display:grid;
+    gap:24px;
+  }
+  .proj-card{
+    background:var(--bg-panel);
+    border:1px solid var(--rule);
+    border-radius:3px;
+    padding:32px;
+    position:relative;
+    overflow:hidden;
+  }
+  .rev-tab{
+    position:absolute;
+    top:0; right:0;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:#14171C;
+    padding:6px 14px 6px 18px;
+    border-bottom-left-radius:14px;
+    font-weight:500;
+  }
+  .rev-tab.blue{ background:var(--rev-blue); }
+  .rev-tab.pink{ background:var(--rev-pink); }
+  .rev-tab.gold{ background:var(--rev-gold); }
+
+  .proj-eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--muted-2);
+  }
+  .proj-title{
+    font-size:clamp(26px,4vw,34px);
+    margin-top:8px;
+    max-width:80%;
+  }
+  .proj-role{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--gold);
+    margin-top:10px;
+    letter-spacing:0.03em;
+  }
+  .proj-body{
+    margin-top:16px;
+    color:#DAD6CC;
+    font-size:16px;
+    max-width:640px;
+  }
+  .proj-rec{
+    margin-top:18px;
+    padding-top:18px;
+    border-top:1px dashed var(--rule);
+  }
+  .proj-rec-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--muted-2);
+  }
+  .proj-rec-text{
+    margin-top:6px;
+    font-size:15.5px;
+    color:var(--ink);
+  }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  .contact{ text-align:left; }
+  .contact-title{ font-size:clamp(40px,7vw,64px); max-width:600px; }
+  .contact-links{
+    margin-top:30px;
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  footer{
+    padding:32px 0 60px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--muted-2);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  :focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-mark">TN<span>.</span></div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Strategy &amp; Operations</div>
+    <h1 class="hero-title">Tracy Nguyen</h1>
+    <p class="hero-tagline">I turn <em>messy operations</em> into working systems, and turn <em>market questions</em> into recommendations someone can act on.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="Tracy_Nguyen_Resume.pdf" target="_blank" rel="noopener">Download Résumé</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/tracymnguyen" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="mailto:tracyn@marshall.usc.edu">Email</a>
+    </div>
+
+    <div class="facts-strip">
+      <div class="fact">
+        <div class="fact-num">7+</div>
+        <div class="fact-label">Years, Strategy &amp; Ops</div>
+      </div>
+      <div class="fact">
+        <div class="fact-num">3</div>
+        <div class="fact-label">Industries — SaaS, Health, Finance</div>
+      </div>
+      <div class="fact">
+        <div class="fact-num">MBA</div>
+        <div class="fact-label">USC Marshall, STEM</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="section-head">
+      <h2 class="section-title">About</h2>
+      <div class="section-note">Los Angeles, CA</div>
+    </div>
+    <p>I spent seven years building the operating backbone for teams at Wells Fargo, Salesforce, and Tully Health &mdash; standing up processes that didn't exist, standardizing ones that were inconsistent, and turning execution chaos into something repeatable.</p>
+    <p>Now finishing a STEM MBA at USC Marshall with a Business of Entertainment concentration, I'm applying that same instinct to the industry I actually want to work in: media and entertainment. The case studies below are where that shift shows up &mdash; real strategic questions, real recommendations, built the way I'd build them for an employer.</p>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="section-title">Experience</h2>
+      <div class="section-note">Selected roles</div>
+    </div>
+
+    <div class="xp-row">
+      <div class="xp-date">2023&ndash;2024</div>
+      <div>
+        <div class="xp-role">Senior Program Manager <span class="co">&mdash; Tully Health</span></div>
+        <div class="xp-desc">Diagnosed undocumented, inconsistent processes across care management, finance, and operations, then built the fixes.</div>
+      </div>
+      <div class="xp-metric">20%<span>Efficiency, 4 BUs</span></div>
+    </div>
+
+    <div class="xp-row">
+      <div class="xp-date">2020&ndash;2022</div>
+      <div>
+        <div class="xp-role">Program Manager <span class="co">&mdash; Tully Health</span></div>
+        <div class="xp-desc">Built a formal onboarding program from scratch where none existed, and led the transition off a legacy patient-intake and phone system.</div>
+      </div>
+      <div class="xp-metric">6mo&rarr;2mo<span>Ramp time</span></div>
+    </div>
+
+    <div class="xp-row">
+      <div class="xp-date">2022&ndash;2023</div>
+      <div>
+        <div class="xp-role">Program Manager <span class="co">&mdash; Salesforce</span></div>
+        <div class="xp-desc">Owned executive status reporting and quota &amp; capacity planning across 3 global product launches.</div>
+      </div>
+      <div class="xp-metric">20%<span>Adoption lift</span></div>
+    </div>
+
+    <div class="xp-row">
+      <div class="xp-date">2017&ndash;2020</div>
+      <div>
+        <div class="xp-role">Registered Associate <span class="co">&mdash; Wells Fargo Advisors</span></div>
+        <div class="xp-desc">Managed high-net-worth client portfolios, building financial models to support investment recommendations.</div>
+      </div>
+      <div class="xp-metric">$175M+<span>Assets managed</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="section-title">Strategy Projects</h2>
+      <div class="section-note">Academic case studies, USC Marshall</div>
+    </div>
+
+    <div class="proj-grid">
+
+      <article class="proj-card">
+        <div class="rev-tab blue">Rev. Blue</div>
+        <div class="proj-eyebrow">Case Competition &middot; Runner-Up</div>
+        <h3 class="proj-title">Paramount: Winning Back Gen Z</h3>
+        <div class="proj-role">My role: Strategy &amp; recommendation development</div>
+        <p class="proj-body">Theatrical attendance among Gen Z has been declining for years &mdash; but the usual explanation (price, streaming substitution) doesn't hold up against the data. We diagnosed it instead as a content-and-community gap: the industry stopped giving young audiences a reason to go together.</p>
+        <div class="proj-rec">
+          <div class="proj-rec-label">Recommendation</div>
+          <div class="proj-rec-text">A loyalty partnership between Paramount+ and AMC Stubs, converting streaming engagement into theater attendance while cutting content-marketing costs.</div>
+        </div>
+      </article>
+
+      <article class="proj-card">
+        <div class="rev-tab pink">Rev. Pink</div>
+        <div class="proj-eyebrow">CNTV 522 &middot; Final Group Project</div>
+        <h3 class="proj-title">Netflix 2030: From Streamer to Storefront</h3>
+        <div class="proj-role">My role: Competitive analysis &amp; financial strategy</div>
+        <p class="proj-body">After Netflix walked away from the Warner Bros. Discovery bid, the obvious question was: what replaces that catalog? We found the sharper question underneath it &mdash; that YouTube, not legacy Hollywood, is the real long-term threat to Netflix's share of attention.</p>
+        <div class="proj-rec">
+          <div class="proj-rec-label">Recommendation</div>
+          <div class="proj-rec-text">A three-part strategy: bounded theatrical windows for prestige titles, multi-season talent guarantees to rebuild creator trust, and a global ad-supported storefront layer.</div>
+        </div>
+      </article>
+
+      <article class="proj-card">
+        <div class="rev-tab gold">Rev. Goldenrod</div>
+        <div class="proj-eyebrow">MBA Venture Pitch</div>
+        <h3 class="proj-title">Terror Sync: Horror Meets Smart Home</h3>
+        <div class="proj-role">My role: COO-adjacent &mdash; operations &amp; go-to-market</div>
+        <p class="proj-body">Microdramas are winning the battle for short attention spans; horror streaming is growing 2x faster than romance. Nobody has built a platform at the intersection of the two &mdash; original horror microdrama synced live to your phone and smart home.</p>
+        <div class="proj-rec">
+          <div class="proj-rec-label">What I owned</div>
+          <div class="proj-rec-text">Team operations, go-to-market sequencing, and the creator-partnership strategy for content sourcing (e.g., Grimoire Horror, ALTER).</div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="border-bottom:none;">
+  <div class="wrap contact">
+    <div class="eyebrow">Let's talk</div>
+    <h2 class="contact-title">Open to strategy &amp; operations roles in media and entertainment.</h2>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:tracyn@marshall.usc.edu">tracyn@marshall.usc.edu</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/tracymnguyen" target="_blank" rel="noopener">linkedin.com/in/tracymnguyen</a>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div>&copy; <span id="year"></span> Tracy Nguyen</div>
+  <div>Los Angeles, CA</div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
